@@ -1,0 +1,10 @@
+security:
+  client-auth:
+    enabled: true
+  permit-urls:
+    - /auth/login
+    - /auth/register
+    - /auth/code
+    - /auth/sms
+  jwt:
+    token-type-claim: type

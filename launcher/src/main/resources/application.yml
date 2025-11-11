@@ -1,0 +1,101 @@
+spring:
+  application:
+    name: '@project.artifactId@'
+    admin:
+      enabled: false
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    url: jdbc:postgresql://localhost:5432/tiao_elevator_cloud_db
+    username: tiao_elevator_cloud
+    password: tiaopg123
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      # 最大连接池数量
+      # 最大连接池数量
+      maximum-pool-size: ${SPRING_DATASOURCE_HIKARI_MAXIMUM_POOL_SIZE:20}
+      # 最小空闲线程数量
+      minimum-idle: ${SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE:10}
+      # 配置获取连接等待超时的时间 (ms)
+      connection-timeout: ${SPRING_DATASOURCE_HIKARI_CONNECTION_TIMEOUT:30000}
+      # 校验超时时间 (ms)
+      validation-timeout: ${SPRING_DATASOURCE_HIKARI_VALIDATION_TIMEOUT:5000}
+      # 空闲连接存活最大时间 (ms)，默认10分钟
+      idle-timeout: ${SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT:600000}
+      # 池中连接的最长生命周期 (ms)，0表示无限，默认30分钟
+      max-lifetime: ${SPRING_DATASOURCE_HIKARI_MAX_LIFETIME:1800000}
+      # 多久检查一次连接的活性 (ms)
+      keepalive-time: ${SPRING_DATASOURCE_HIKARI_KEEPALIVE_TIME:30000}
+
+
+
+  data:
+    redis:
+      # 指定 Redis 客户端类型（默认就是 lettuce，可省略）
+      client-type: lettuce
+      # Redis 服务器地址
+      host: localhost
+      # Redis 服务端口
+      port: 6379
+      # 如果 Redis 设置了密码，在这里配置（无密码可省略）
+      password: your_password
+      # Redis 数据库索引（默认是 0）
+      database: 0
+      # 连接超时时间（建议配置，避免网络卡死）
+      timeout: 5000ms
+      lettuce:
+        pool:
+          # 连接池中最小空闲连接数（推荐根据负载调节）
+          min-idle: 2
+          # 连接池中最大空闲连接数
+          max-idle: 8
+          # 连接池中最大连接数（0 表示无限制）
+          max-active: 16
+          # 从连接池获取连接的最大等待时间（-1 表示一直等待）
+          max-wait: 1000ms
+        # 连接关闭和命令执行超时等高级参数
+        shutdown-timeout: 100ms
+
+
+security:
+  client-auth: # 客户端认证配置
+    enabled: true
+    header: X-Auth-Client
+  jwt: # jwt配置，当客户端认证未开的时候，才会采用默认的jwt配置
+    header: Authorization
+    token-prefix: Bearer
+    token-type-claim: type
+    enable-refresh-token: false
+    allow-multi-login: true
+    access-type: access
+    access-token-secret: e3Wb0VZs6xPzEwO3a3+vOeBqfphsoPe4C/8zD7i4LJo=
+    access-expire-ms: 900000
+    refresh-type: refresh
+    refresh-expire-ms: 604800000
+    refresh-token-secret: e3Wb0VZs6xPzEwO3a3+vOeBqfphsoPe4C/8zD7i4LJo=
+  permit-urls: # 免认证url
+    - /auth/**
+
+
+
+# 开发环境配置
+server:
+  # 服务器的HTTP端口，默认为8080
+  port: ${SERVER_PORT:8080}
+  servlet:
+    # 应用的访问路径
+    context-path: ${SERVER_SERVLET_CONTEXT_PATH:/}
+  # undertow 配置
+  undertow:
+    # HTTP post内容的最大大小 (-1 表示无限制)
+    max-http-post-size: ${SERVER_UNDERTOW_MAX_HTTP_POST_SIZE:-1}
+    # buffer 配置
+    buffer-size: ${SERVER_UNDERTOW_BUFFER_SIZE:512}
+    direct-buffers: ${SERVER_UNDERTOW_DIRECT_BUFFERS:true}
+    threads:
+      # IO线程数（默认每个CPU核心一个线程）
+      io: ${SERVER_UNDERTOW_THREADS_IO:8}
+      # 阻塞任务线程池大小
+      worker: ${SERVER_UNDERTOW_THREADS_WORKER:256}
+logging:
+  level:
+    org.springframework.security: debug
