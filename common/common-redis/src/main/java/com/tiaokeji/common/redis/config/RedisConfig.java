@@ -22,8 +22,8 @@ public class RedisConfig {
      * RedisTemplate：支持对象存储，自动序列化为 JSON
      */
     @Bean
-    public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory factory) {
-        RedisTemplate<String, Object> template = new RedisTemplate<>();
+    public RedisTemplate<String, ?> redisTemplate(RedisConnectionFactory factory) {
+        RedisTemplate<String, ?> template = new RedisTemplate<>();
         template.setConnectionFactory(factory);
 
         // =========== 配置 Jackson 序列化 ===========

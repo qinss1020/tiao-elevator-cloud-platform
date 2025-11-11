@@ -27,7 +27,6 @@ import java.util.Optional;
         entityManagerFactoryRef = "entityManagerFactory",
         transactionManagerRef = "transactionManager"
 )
-@EnableJpaAuditing(auditorAwareRef = "auditorProvider")
 public class JpaConfig {
 
     @Bean

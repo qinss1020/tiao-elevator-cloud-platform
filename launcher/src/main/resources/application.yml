@@ -27,7 +27,6 @@ spring:
       keepalive-time: ${SPRING_DATASOURCE_HIKARI_KEEPALIVE_TIME:30000}
 
 
-
   data:
     redis:
       # 指定 Redis 客户端类型（默认就是 lettuce，可省略）
@@ -54,6 +53,8 @@ spring:
           max-wait: 1000ms
         # 连接关闭和命令执行超时等高级参数
         shutdown-timeout: 100ms
+  profiles:
+    active: @profile.active@
 
 
 security:
