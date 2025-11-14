@@ -14,7 +14,12 @@
 <dependencies>
     <dependency>
         <groupId>com.tiaokeji.module</groupId>
-        <artifactId>module-system-controller</artifactId>
+        <artifactId>module-system-facade</artifactId>
+        <version>${revision}</version>
+    </dependency>
+    <dependency>
+        <groupId>com.tiaokeji.module</groupId>
+        <artifactId>module-auth-facade</artifactId>
         <version>${revision}</version>
     </dependency>
     <dependency>

@@ -12,10 +12,13 @@
     <artifactId>module-system-facade</artifactId>
     <name>${project.artifactId}</name>
     <description>系统服务-接口层</description>
-    <packaging>pom</packaging>
 
-    <modules>
-        <module>module-system-api</module>
-        <module>module-system-boot-impl</module>
-    </modules>
+    <dependencies>
+        <dependency>
+            <groupId>com.tiaokeji.module</groupId>
+            <artifactId>module-system-biz</artifactId>
+            <version>${revision}</version>
+        </dependency>
+    </dependencies>
+
 </project>

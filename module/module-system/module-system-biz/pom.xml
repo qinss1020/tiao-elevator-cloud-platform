@@ -14,15 +14,16 @@
     <dependencies>
         <dependency>
             <groupId>com.tiaokeji.common</groupId>
-            <artifactId>common-jpa</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.tiaokeji.common</groupId>
             <artifactId>common-redis</artifactId>
         </dependency>
         <dependency>
             <groupId>com.tiaokeji.common</groupId>
             <artifactId>common-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.tiaokeji.module</groupId>
+            <artifactId>module-system-entity</artifactId>
+            <version>${revision}</version>
         </dependency>
     </dependencies>
 

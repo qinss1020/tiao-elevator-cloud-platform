@@ -3,6 +3,9 @@ spring:
     name: '@project.artifactId@'
     admin:
       enabled: false
+  web:
+    resources:
+      add-mappings: false
   datasource:
     type: com.zaxxer.hikari.HikariDataSource
     url: jdbc:postgresql://localhost:5432/tiao_elevator_cloud_db
@@ -25,7 +28,6 @@ spring:
       max-lifetime: ${SPRING_DATASOURCE_HIKARI_MAX_LIFETIME:1800000}
       # 多久检查一次连接的活性 (ms)
       keepalive-time: ${SPRING_DATASOURCE_HIKARI_KEEPALIVE_TIME:30000}
-
 
   data:
     redis:
@@ -55,6 +57,10 @@ spring:
         shutdown-timeout: 100ms
   profiles:
     active: @profile.active@
+  jpa:
+    show-sql: true
+    hibernate:
+        ddl-auto: update
 
 
 security:
@@ -74,14 +80,18 @@ security:
     refresh-expire-ms: 604800000
     refresh-token-secret: e3Wb0VZs6xPzEwO3a3+vOeBqfphsoPe4C/8zD7i4LJo=
   permit-urls: # 免认证url
-    - /auth/**
+    - /auth/login
+    - /auth/smsCode
+    - /auth/captcha
+    - /auth/setting
+    - /error
 
 
 
 # 开发环境配置
 server:
-  # 服务器的HTTP端口，默认为8080
-  port: ${SERVER_PORT:8080}
+  # 服务器的HTTP端口，默认为10086
+  port: ${SERVER_PORT:10086}
   servlet:
     # 应用的访问路径
     context-path: ${SERVER_SERVLET_CONTEXT_PATH:/}
@@ -99,4 +109,7 @@ server:
       worker: ${SERVER_UNDERTOW_THREADS_WORKER:256}
 logging:
   level:
-    org.springframework.security: debug
+    org.springframework.security: TRACE  # 从DEBUG升级到TRACE
+    org.springframework.security.web: DEBUG
+    org.springframework.security.authentication: DEBUG
+    org.springframework.security.web.authentication: DEBUG

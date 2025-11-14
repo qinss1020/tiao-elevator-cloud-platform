@@ -13,7 +13,6 @@
     <packaging>pom</packaging>
     <modules>
         <module>module-system-biz</module>
-        <module>module-system-controller</module>
         <module>module-system-entity</module>
         <module>module-system-facade</module>
     </modules>

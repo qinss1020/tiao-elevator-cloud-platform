@@ -1,9 +1,10 @@
 package com.tiaokeji.system.entity;
 
 import com.tiaokeji.common.jpa.domain.BaseEntity;
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import org.hibernate.annotations.Comment;
 
 import java.util.Set;
 
@@ -18,11 +19,16 @@ public class SysEnterprise extends BaseEntity {
     /**
      * 企业所有者
      */
-    private Long owner;
+    @Comment("企业所有者")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "owner_user_id", nullable = false)
+    private SysUser ownerUserId;
 
     /**
-     * 企业id
+     * 企业编码,唯一,不为空，长度100,不允许修改
      */
+    @Comment("企业编码编号")
+    @Column(length = 100, nullable = false, unique = true)
     private String enterpriseCode;
 
     /**
@@ -40,9 +46,13 @@ public class SysEnterprise extends BaseEntity {
     /**
      * 统一社会信用代码
      */
+    @Comment("统一社会信用代码")
     private String unifiedSocialCreditIdentifier;
 
-
+    /**
+     * 注册地址
+     */
+    @Comment("注册地址")
     private String address;
 
 
