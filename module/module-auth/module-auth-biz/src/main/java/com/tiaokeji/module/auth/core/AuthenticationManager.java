@@ -3,6 +3,8 @@ package com.tiaokeji.module.auth.core;
 
 import com.tiaokeji.common.core.exception.AuthenticationErrorCode;
 import com.tiaokeji.common.core.exception.AuthenticationException;
+import com.tiaokeji.common.security.core.JwtTokenSessionManager;
+import com.tiaokeji.common.security.core.LoginUserSession;
 import com.tiaokeji.module.auth.core.bo.LoginRequestBo;
 import com.tiaokeji.module.auth.core.bo.LoginResultBo;
 import com.tiaokeji.module.auth.factory.LoginStrategyFactory;
@@ -17,6 +19,7 @@ import org.springframework.stereotype.Component;
 public class AuthenticationManager {
 
     private final LoginStrategyFactory loginStrategyFactory;
+    private final JwtTokenSessionManager jwtTokenSessionManager;
 
 
     @SuppressWarnings("all")
@@ -28,6 +31,7 @@ public class AuthenticationManager {
         } catch (Exception e) {
             throw new AuthenticationException(AuthenticationErrorCode.UNKNOWN_LOGIN_TYPE, e);
         }
+        strategy.validateBeforeLogin(loginRequest);
         strategy.validateRequest(loginRequest);
         return generateLoginResult(strategy.login(loginRequest));
 
@@ -35,7 +39,10 @@ public class AuthenticationManager {
 
 
     private LoginResultBo generateLoginResult(LoginUserSession userSession) {
-        return new LoginResultBo();
+        userSession = jwtTokenSessionManager.loginSession(userSession);
+        return new LoginResultBo()
+                .setAccessToken(userSession.getAccessToken())
+                .setRefreshToken(userSession.getRefreshToken());
     }
 
 

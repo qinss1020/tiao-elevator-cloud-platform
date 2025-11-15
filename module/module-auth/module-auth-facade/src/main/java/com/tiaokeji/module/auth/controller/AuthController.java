@@ -29,7 +29,7 @@ public class AuthController {
      * @return 返回登陆结果
      */
     @PostMapping("/login")
-    public LoginResultVo usernameLogin(@Validated @RequestBody UsernamePasswordLoginParamsDto loginParamsDto) {
+    public LoginResultVo usernameLogin(@RequestBody UsernamePasswordLoginParamsDto loginParamsDto) {
         return authFacadeService.login(loginParamsDto);
     }
 

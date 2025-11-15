@@ -61,15 +61,19 @@ spring:
     show-sql: true
     hibernate:
         ddl-auto: update
-
+  jackson:
+    deserialization:
+      READ_UNKNOWN_ENUM_VALUES_AS_NULL: true
+      ACCEPT_EMPTY_STRING_AS_NULL_OBJECT: true
 
 security:
   client-auth: # 客户端认证配置
-    enabled: true
+    enabled: false
     header: X-Auth-Client
   jwt: # jwt配置，当客户端认证未开的时候，才会采用默认的jwt配置
     header: Authorization
-    token-prefix: Bearer
+    access-token-prefix: Bearer
+    refresh-token-prefix: Refresh
     token-type-claim: type
     enable-refresh-token: false
     allow-multi-login: true

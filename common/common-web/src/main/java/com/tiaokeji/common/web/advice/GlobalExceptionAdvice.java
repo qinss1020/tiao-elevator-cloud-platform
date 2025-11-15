@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.BindException;
 import org.springframework.validation.FieldError;
+import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -24,12 +25,13 @@ public class GlobalExceptionAdvice {
 
     /**
      * 处理全局业务异常
+     *
      * @param e 异常信息
      * @return 统一响应结果
      */
     @ExceptionHandler(value = GlobalException.class)
     public ApiResponse<Void> handleGlobalException(GlobalException e) {
-        log.error(e.getMessage(),e);
+        log.error(e.getMessage(), e);
         return ApiResponse.error(e);
     }
 
@@ -66,6 +68,7 @@ public class GlobalExceptionAdvice {
 
     /**
      * 处理资源未找到异常
+     *
      * @param e
      * @return
      */
@@ -74,6 +77,19 @@ public class GlobalExceptionAdvice {
         log.error(e.getMessage());
         return ApiResponse.error(BusinessErrorCode.NOT_FOUND.getCode(), e.getMessage(), null);
     }
+
+    /**
+     * 处理方法不允许异常
+     *
+     * @param e e
+     * @return 统一响应结果
+     */
+    @ExceptionHandler(value = {HttpRequestMethodNotSupportedException.class})
+    public ApiResponse<Void> handleMethodNotAllowedException(Exception e) {
+        log.error(e.getMessage());
+        return ApiResponse.error(BusinessErrorCode.METHOD_NOT_ALLOWED.getCode(), e.getMessage(), null);
+    }
+
 
     /**
      * 处理其他未捕获的异常

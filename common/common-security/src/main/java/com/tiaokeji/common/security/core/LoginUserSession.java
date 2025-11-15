@@ -2,12 +2,14 @@ package com.tiaokeji.common.security.core;
 
 import com.tiaokeji.common.security.domain.AuthClient;
 import lombok.*;
+import lombok.experimental.Accessors;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Function;
 
 /**
  * 登录用户会话信息（存入 Redis）
@@ -20,6 +22,7 @@ import java.util.Set;
  */
 @Getter(AccessLevel.PUBLIC)
 @Setter(AccessLevel.PACKAGE)
+@Accessors(chain = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
@@ -42,6 +45,11 @@ public class LoginUserSession implements Serializable {
      * 用户名
      */
     private String username;
+
+    /**
+     * 显示名称
+     */
+    private String displayName;
 
     /**
      * 角色集
@@ -118,7 +126,21 @@ public class LoginUserSession implements Serializable {
      */
     private Map<String, Object> attributes;
 
+    private String accessToken;
     private String accessTokenId;
 
+    private String refreshToken;
     private String refreshTokenId;
+
+    private Long sessionExpireTimestamp;
+
+
+    /**
+     * 应用函数对当前对象进行处理，并返回处理结果
+     * @param function 处理函数
+     * @return 处理结果
+     */
+    protected LoginUserSession apply(Function<LoginUserSession, LoginUserSession> function) {
+        return function.apply(this);
+    }
 }

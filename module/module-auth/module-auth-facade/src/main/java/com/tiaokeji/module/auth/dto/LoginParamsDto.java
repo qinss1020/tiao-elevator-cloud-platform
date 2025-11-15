@@ -7,9 +7,8 @@ import lombok.Data;
 @Data
 public abstract class LoginParamsDto {
 
-    @NotBlank(message = "非法登录请求")
     private String uuid;
 
-    @NotBlank(message = "非法登录请求")
+
     private LoginType loginType;
 }

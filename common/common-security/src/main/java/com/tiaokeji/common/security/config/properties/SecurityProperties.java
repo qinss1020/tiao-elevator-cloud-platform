@@ -88,15 +88,24 @@ public class SecurityProperties {
 
 
         /**
-         * token 前缀，默认：Bearer
+         * accessToken 前缀，默认：Bearer
          */
-        private String tokenPrefix = "Bearer";
+        private String accessTokenPrefix = "Bearer";
+
+        /**
+         * refreshToken 前缀，默认：Refresh
+         */
+        private String refreshTokenPrefix = "Refresh";
 
         /**
          * token请求头的key
          */
         private String header = "Authorization";
 
+
+        /**
+         * token类型声明的claim名称
+         */
         private String tokenTypeClaim = "type";
 
         /**

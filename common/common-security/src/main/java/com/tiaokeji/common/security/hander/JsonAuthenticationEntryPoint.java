@@ -22,7 +22,8 @@ public class JsonAuthenticationEntryPoint implements AuthenticationEntryPoint {
     public void commence(HttpServletRequest request,
                          HttpServletResponse response,
                          AuthenticationException authException) throws IOException {
-        log.error(authException.getMessage(), authException);
+        // 打印请求未授权的URL
+        log.warn("Unauthorized request URL: {}", request.getRequestURI());
         ResponseUtils.writeErrorCode(response, BusinessErrorCode.UNAUTHORIZED);
     }
 }

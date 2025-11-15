@@ -12,6 +12,11 @@ import lombok.Data;
 public class SysUserBo {
 
     /**
+     * 用户ID
+     */
+    private Long id;
+
+    /**
      * 显示名称,可重复
      */
     private String displayName;

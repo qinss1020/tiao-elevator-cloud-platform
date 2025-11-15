@@ -74,12 +74,14 @@ public class SecurityConfig {
 
     private void commonSetup(HttpSecurity http) throws Exception {
         http
-                .formLogin(AbstractHttpConfigurer::disable)
-                .httpBasic(AbstractHttpConfigurer::disable)
-                .csrf(AbstractHttpConfigurer::disable)
-                .sessionManagement(AbstractHttpConfigurer::disable)
-                .logout(AbstractHttpConfigurer::disable)
-                .requestCache(AbstractHttpConfigurer::disable);
+                .formLogin(AbstractHttpConfigurer::disable) // 禁用表单登录
+                .anonymous(AbstractHttpConfigurer::disable) // 禁用匿名用户
+                .httpBasic(AbstractHttpConfigurer::disable) // 禁用httpBasic认证
+                .csrf(AbstractHttpConfigurer::disable) // 禁用CSRF保护
+                .sessionManagement(AbstractHttpConfigurer::disable) // 禁用session管理
+                .logout(AbstractHttpConfigurer::disable) // 禁用登出功能
+                .requestCache(AbstractHttpConfigurer::disable) // 禁用请求缓存
+        ;
     }
 
     private void permitAll(HttpSecurity http) throws Exception {

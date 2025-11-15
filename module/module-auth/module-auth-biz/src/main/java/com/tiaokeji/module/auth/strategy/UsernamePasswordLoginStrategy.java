@@ -3,11 +3,10 @@ package com.tiaokeji.module.auth.strategy;
 
 import com.tiaokeji.common.core.exception.AuthenticationErrorCode;
 import com.tiaokeji.common.core.exception.AuthenticationException;
+import com.tiaokeji.common.security.core.LoginUserSession;
 import com.tiaokeji.module.auth.bo.UsernamePasswordLoginRequestBo;
 import com.tiaokeji.module.auth.core.LoginStrategy;
 import com.tiaokeji.module.auth.core.LoginType;
-import com.tiaokeji.module.auth.core.LoginUserSession;
-import com.tiaokeji.module.auth.core.bo.LoginResultBo;
 import com.tiaokeji.module.system.Bo.SysUserBo;
 import com.tiaokeji.module.system.service.SysUserService;
 import lombok.RequiredArgsConstructor;
@@ -57,12 +56,13 @@ public class UsernamePasswordLoginStrategy implements LoginStrategy<UsernamePass
                 !passwordEncoder.matches(request.getPassword(), sysUserBo.getPassword())) {
             throw new AuthenticationException(AuthenticationErrorCode.INVALID_USERNAME_OR_PASSWORD);
         }
-
-
-
-        LoginResultBo loginResultBo = new LoginResultBo();
-
-        return null;
+        // 创建登录用户会话对象
+        return LoginUserSession.builder()
+                .userId(sysUserBo.getId())
+                .username(sysUserBo.getUsername())
+                .displayName(sysUserBo.getDisplayName())
+                .disabled(false)
+                .build();
     }
 
     /**

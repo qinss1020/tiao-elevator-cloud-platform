@@ -17,7 +17,6 @@ import java.io.IOException;
 
 import static com.tiaokeji.common.security.config.properties.SecurityProperties.ClientSecurityProperties;
 
-@Component
 public class ClientValidationFilter extends OncePerRequestFilter {
 
     private final AuthClientServiceAdapter authClientService;
